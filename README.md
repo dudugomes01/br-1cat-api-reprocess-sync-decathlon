@@ -1,6 +1,11 @@
 # br-1cat-lambda-template
 Template AWS lambda para aplicações do projeto One Catalog BR
 
+Esse repositório é um template de como iremos desenvolver as aplicações para o projeto.  
+Para iniciar uma nova aplicação clique em usar template ali em cima 👆   
+Fique a vontade para otimizar e melhorar esse repositório com tudo que venha facilitar a criação de uma nova aplicação lambda.  
+Abaixo você encontra uma breve definição do que é cada arquivo.  
+
 ## Stack
 
 ### Core
@@ -101,9 +106,7 @@ npm run test:cov     # Relatório de cobertura
    - Trigger: PRs e pushes para main
 
 4. **coverage.yml**
-   - Gera e publica relatório de cobertura
-   - Integração com Codecov
-   - Requer secret: `CODECOV_TOKEN`
+   - Gera e publica relatório de cobertura para o github pages
 
 ## Comandos Principais
 
