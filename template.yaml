@@ -13,9 +13,9 @@ Parameters:
 
 Globals:
   Function:
-    Runtime: nodejs20.x
-    Architectures: [x86_64]
-    MemorySize: 512
+    Runtime: nodejs22.x
+    Architectures: [arm64]
+    MemorySize: 128
     Timeout: 29
     Environment:
       Variables:
@@ -99,7 +99,7 @@ Resources:
       Description: Layer containing Prisma Client and its dependencies
       ContentUri: layers/prisma/
       CompatibleRuntimes:
-        - nodejs20.x
+        - nodejs22.x
       RetentionPolicy: Retain
 
 Outputs:
