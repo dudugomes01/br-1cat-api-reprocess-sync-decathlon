@@ -1,66 +1,49 @@
-# Deploy workflow for development environment
-# Triggers on pushes to rc* branches and release branch
-# This workflow builds and deploys the Lambda function to AWS using SAM
 name: Deploy Lambda to development environment
 
 on:
   push:
     branches:
-      - 'rc*'      # Triggers on any branch starting with 'rc' (e.g., rc-1.0, rc-2.0)
-      - 'release'  # Triggers on the release branch
+      - 'rc*'
+      - 'release'
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      # Checkout repository code
       - uses: actions/checkout@v4
 
-      # Setup Node.js environment with caching for faster builds
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'  # Enables caching of npm dependencies
+          node-version: '22'
+          cache: 'npm'
 
-      # Install Python for AWS SAM CLI
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.x'
 
-      # Install AWS SAM CLI for serverless deployment
       - name: Install AWS SAM CLI
         run: |
           pip install aws-sam-cli
 
-      # Configure AWS credentials for deployment
-      # Requires AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY secrets in repository settings
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: us-east-1  # Set to your target AWS region
+          aws-region: us-east-1
 
-      # Install project dependencies from package.json
       - name: Install dependencies
-        run: npm ci  # Uses clean install for consistent builds
+        run: npm ci
 
-      # Build TypeScript code and generate Prisma client
       - name: Build
-        run: npm run build  # Runs typescript compilation and prisma generation
+        run: npm run build
 
-      # Deploy using AWS SAM
-      # --config-env: Uses the configured env for deployment
-      # --no-confirm-changeset: Automatically deploy without confirmation
-      # --no-fail-on-empty-changeset: Don't fail if no changes to deploy
-      # --stack-name: Uses branch name in stack name for identification
-      # --capabilities CAPABILITY_IAM: Allows SAM to create/modify IAM roles
       - name: Deploy with SAM
         run: |
           sam deploy \
-            --config-env staging \
+            --config-env ${{ github.event.workflow }} \
             --no-confirm-changeset \
             --no-fail-on-empty-changeset \
             --stack-name br-1cat-lambda-${{ github.ref_name }} \
