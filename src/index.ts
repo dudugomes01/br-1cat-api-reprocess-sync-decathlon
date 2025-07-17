@@ -19,6 +19,10 @@ const isAPIGatewayEvent = (event: any): event is APIGatewayProxyEvent => {
 export const handler = async (event: any, context: Context) => {
   console.log('Event received:', JSON.stringify(event));
 
+  console.log('Hello World');
+  return {};
+
+  /*
   try {
     // Route event to appropriate handler
     if (isSQSEvent(event)) {
@@ -36,4 +40,5 @@ export const handler = async (event: any, context: Context) => {
     console.error('Error processing event:', error);
     throw error;
   }
+    */
 };
