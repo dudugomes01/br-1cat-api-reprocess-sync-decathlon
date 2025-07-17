@@ -28,10 +28,13 @@ Abaixo você encontra uma breve definição do que é cada arquivo.
 ```
 br-1cat-lambda-template/
 ├── src/
+│   ├── databases/    # Arquivos referente a database
+│   ├── dto/          # Arquivos referente a estruturas genéricas de objetos
 │   ├── handlers/     # Manipuladores Lambda
 │   ├── services/     # Lógica de negócios
 │   ├── lib/          # Bibliotecas compartilhadas
 │   └── types/        # Tipos TypeScript
+│   └── utils/        # Arquivos com classes úteis para o desenvolvimento
 ├── tests/
 │   ├── unit/         # Testes unitários
 │   └── integration/  # Testes de integração
@@ -145,10 +148,6 @@ npm run lint        # Executa ESLint
     export AWS_ACCESS_KEY_ID = "Your AWS Access Key ID"
     export AWS_SECRET_ACCESS_KEY = "Your AWS Secret Access Key"
     export AWS_REGION = "us-east-1"
-
-2. **Conexões DB**
-   - Use `?connection_limit=1` na DATABASE_URL
-   - Configure `pooling` adequadamente
 
 ### SAM Local
 
