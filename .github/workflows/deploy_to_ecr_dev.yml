@@ -3,7 +3,7 @@ name: Deploy to AWS ECR DEV
 on:
   push:
     branches:
-      - develop
+      - rc*
 
 jobs:
   build:
