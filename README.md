@@ -10,8 +10,8 @@ Abaixo você encontra uma breve definição do que é cada arquivo.
 
 ### Core
 - **TypeScript**: Linguagem principal com tipagem estática
-- **Node.js 20.x**: Runtime da Lambda
-- **Prisma ORM**: ORM para PostgreSQL com suporte a migrations e tipos
+- **Node.js 22.x**: Runtime da Lambda
+- **Dinamoose ORM**: ORM DynamoDB
 - **AWS SDK v3**: Clientes AWS modernos e modulares
 - **AWS SAM**: Framework para desenvolvimento e deploy serverless
 
@@ -35,7 +35,7 @@ br-1cat-lambda-template/
 ├── tests/
 │   ├── unit/         # Testes unitários
 │   └── integration/  # Testes de integração
-└── prisma/           # Schema e migrations
+└── dynamoDB/           # Schema e migrations
 ```
 
 ## Configuração do Ambiente
@@ -48,11 +48,6 @@ npm install
 2. Configure as variáveis de ambiente:
 ```bash
 cp .env.example .env
-```
-
-3. Gere o Prisma Client:
-```bash
-npm run prisma:generate
 ```
 
 ## Desenvolvimento Local
@@ -118,7 +113,7 @@ npm run lint        # Executa ESLint
 
 ## Environment Variables
 
-- `DATABASE_URL`: URL de conexão PostgreSQL
+- `DYNAMOOSE_URL`: URL de conexão DynamoDB
 - `SQS_QUEUE_URL`: URL da fila SQS
 - `AWS_REGION`: Região AWS
 - `LOG_LEVEL`: Nível de log (debug|info|warn|error)
@@ -141,11 +136,15 @@ npm run lint        # Executa ESLint
 
 ## Troubleshooting
 
-### Prisma + Lambda
+### DinamoDB + Lambda
 
-1. **Erro de Engine Binary**
-   - Verifique `binaryTarget` no schema.prisma
-   - Use `rhel-openssl-3.0.x` para Node.js 20
+1. **Configuração Dinamoose**
+    
+    - verifique as variáveis de ambiente para acesso ao Dynamo no ambiente AWS
+    
+    export AWS_ACCESS_KEY_ID = "Your AWS Access Key ID"
+    export AWS_SECRET_ACCESS_KEY = "Your AWS Secret Access Key"
+    export AWS_REGION = "us-east-1"
 
 2. **Conexões DB**
    - Use `?connection_limit=1` na DATABASE_URL
@@ -163,6 +162,7 @@ npm run lint        # Executa ESLint
 
 ## Links Úteis
 
-- [Prisma + Lambda Docs](https://www.prisma.io/docs/guides/deployment/deployment-guides/deploying-to-aws-lambda)
+- [Dynamo DB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)
+- [Dynamoose](https://dynamoosejs.com/getting_started/Introduction)
 - [AWS SAM CLI Docs](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-command-reference.html)
 - [Jest Docs](https://jestjs.io/docs/getting-started)
