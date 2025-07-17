@@ -42,7 +42,7 @@ jobs:
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           ECR_REPOSITORY: br-1cat-lambda-template
-          IMAGE_TAG: latest
+          IMAGE_TAG: ${{ env.RELEASE_VERSION }}
         run: |
           # env file, / e - no nome do secrets se tornam sublinhado _ na variável de ambiente
           echo "$CE_ITARCHITECTURE_BR_APP_BR_1CAT_LAMBDA_TEMPLATE_PROD_ENV" >> .env
