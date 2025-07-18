@@ -44,11 +44,13 @@ jobs:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           ECR_REPOSITORY: br-1cat-lambda-template
           IMAGE_TAG: latest
+          DATADOG_ENV: ${{ vars.DATADOG_ENV }}
+          DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
         run: |
           # env file, / e - no nome do secrets se tornam sublinhado _ na variável de ambiente
           echo "$CE_ITARCHITECTURE_BR_APP_BR_1CAT_LAMBDA_TEMPLATE_DEV_ENV" >> .env
           # Build a docker container and push it to ECR
-          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+          docker build --build-arg DD_VERSION=$IMAGE_TAG --build-arg DD_ENV=$DATADOG_ENV  --build-arg DD_API_KEY=$DATADOG_API_KEY -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
           echo "Pushing image to ECR..."
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
           echo "::set-output name=image::$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"

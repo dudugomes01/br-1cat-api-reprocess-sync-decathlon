@@ -18,5 +18,26 @@ COPY package.json ${LAMBDA_TASK_ROOT}
 COPY .env ${LAMBDA_TASK_ROOT}
 COPY --from=dependencies /usr/dist  ${LAMBDA_TASK_ROOT}/src
 
+#Datadog
+ENV DD_API_KEY=${DD_API_KEY}
+ENV DD_SITE=datadoghq.eu
+ENV DD_ENV=${DD_ENV}
+ENV DD_VERSION=${DD_VERSION}
+ENV DD_SERVICE=br-1cat-lambda-template
+ENV DD_TRACE_ENABLED=true
+ENV DD_TAGS="env:${DD_ENV},service:br-1cat-lambda-template,version:${DD_VERSION},team:CE-ARCHITECTURE-BR,group:onecatalog"
+ENV DD_LOGS_INJECTION=true
+ENV DD_TRACE_ANALYTICS_ENABLED=true
+ENV DD_LAMBDA_HANDLER=src/index.handler
+
+#Modo Debug
+ENV DD_LOG_LEVEL=debug
+ENV DD_TRACE_DEBUG=true
+
+
+COPY --from=public.ecr.aws/datadog/lambda-extension:latest /opt/extensions/ /opt/extensions
+#Fim datadog
+
 RUN npm install --only=production
-CMD [ "src/index.handler" ]
+
+CMD [ "node_modules/datadog-lambda-js/dist/handler.handler" ]
