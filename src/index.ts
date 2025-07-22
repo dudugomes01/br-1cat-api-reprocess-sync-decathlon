@@ -23,6 +23,8 @@ export const handler = async (event: any, context: Context) => {
 
   return {"message": "'Hello One Catalog Team!'"};
 
+  
+
   /*
   try {
     // Route event to appropriate handler
