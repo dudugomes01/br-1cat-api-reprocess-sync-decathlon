@@ -19,6 +19,8 @@
     "@aws-sdk/lib-dynamodb": "^3.844.0",
     "aws-sdk": "^2.1692.0",
     "axios": "^1.10.0",
+    "datadog-lambda-js": "^11.126.0",
+    "dd-trace": "^5.59.0",
     "dynamoose": "^4.0.4"
   },
   "devDependencies": {
