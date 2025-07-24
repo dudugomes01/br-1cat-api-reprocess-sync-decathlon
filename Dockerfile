@@ -15,9 +15,9 @@ RUN npm run build
 FROM amazon/aws-lambda-nodejs:22 AS build
 
 #Usado pelo datadog
-# ARG DD_ENV
-# ARG DD_VERSION
-# ARG DD_API_KEY
+ARG DD_ENV
+ARG DD_VERSION
+ARG DD_API_KEY
 
 
 ENV NODE_OPTIONS=--enable-source-maps
