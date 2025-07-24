@@ -6,10 +6,7 @@ import "./lib/dynamooseClient";
 import { syncVtex } from "./services/vtexSyncService";
 import { VtexCategoryModel } from "./database/models/VtexCategory";
 
-export const handler = async (
-  event: APIGatewayProxyEvent,
-  context: Context
-): Promise<APIGatewayProxyResult> => {
+export const handler = async () => {
   try {
     // Sincroniza os dados da VTEX e salva no DynamoDB
     const vtexData = await syncVtex();
