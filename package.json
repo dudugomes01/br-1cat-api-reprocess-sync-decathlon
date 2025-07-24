@@ -2,17 +2,17 @@
   "name": "br-1cat-lambda-template",
   "version": "1.0.0",
   "description": "AWS Lambda with DynamoDB, SQS and TypeScript",
-  "main": "dist/src/handlers/mySQSHandler.js",
+  "main": "index.js",
   "scripts": {
-    "build": "tsc --project tsconfig.build.json",
+    "build": "tsc --project tsconfig.json",
     "package": "sam build --use-container",
     "deploy": "sam deploy --guided",
     "test": "jest --passWithNoTests",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "lint": "eslint . --ext .ts",
-    "local:invoke:mySQSHandler": "sam local invoke MySQSFunction -e events/sqs-event.json --env-vars tests/test.env.json",
-    "local:start-api": "sam local start-api --env-vars tests/test.env.json"
+    "local:invoke:mySQSHandler": "sam local invoke MySQSFunction -e events/sqs-event.json --env-vars test/test.env.json",
+    "local:start-api": "sam local start-api --env-vars test/test.env.json"
   },
   "dependencies": {
     "@aws-sdk/client-sqs": "^3.x",
@@ -21,7 +21,8 @@
     "axios": "^1.10.0",
     "datadog-lambda-js": "^11.126.0",
     "dd-trace": "^5.59.0",
-    "dynamoose": "^4.0.4"
+    "dynamoose": "^4.0.4",
+    "dotenv": "^16.6.1"
   },
   "devDependencies": {
     "@aws-sdk/types": "^3.840.0",
@@ -31,7 +32,6 @@
     "@types/node": "^20.x",
     "aws-sdk-client-mock": "^3.x",
     "aws-sdk-client-mock-jest": "^3.x",
-    "dotenv": "^16.x",
     "eslint": "^9.31.0",
     "jest": "^29.7.0",
     "jest-mock-extended": "^3.x",

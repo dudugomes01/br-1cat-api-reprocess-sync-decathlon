@@ -1,47 +1,34 @@
-import { Context, APIGatewayProxyEvent, SQSEvent } from 'aws-lambda';
-import { handler as sqsHandler } from './handlers/mySQSHandler';
+import { APIGatewayProxyEvent, APIGatewayProxyResult, Context } from "aws-lambda";
+// Set envariment
+import * as dotenv from 'dotenv';
+dotenv.config();
+import "./lib/dynamooseClient";
+import { syncVtex } from "./services/vtexSyncService";
+import { VtexCategoryModel } from "./database/models/VtexCategory";
 
-// Type guard for SQS events
-const isSQSEvent = (event: any): event is SQSEvent => {
-  return Array.isArray(event.Records) &&
-         event.Records.length > 0 &&
-         event.Records[0].eventSource === 'aws:sqs';
-};
-
-// Type guard for API Gateway events
-const isAPIGatewayEvent = (event: any): event is APIGatewayProxyEvent => {
-  return event.httpMethod !== undefined && event.requestContext !== undefined;
-};
-
-/**
- * Main Lambda handler that routes events to specific handlers
- */
-export const handler = async (event: any, context: Context) => {
-  console.log('Event received:', JSON.stringify(event));
-
-  console.log('Hello One Catalog Team!');
-
-  return {"message": "'Hello One Catalog Team!'"};
-
-  
-
-  /*
+export const handler = async (
+  event: APIGatewayProxyEvent,
+  context: Context
+): Promise<APIGatewayProxyResult> => {
   try {
-    // Route event to appropriate handler
-    if (isSQSEvent(event)) {
-      return await sqsHandler(event, context);
-    }
+    // Sincroniza os dados da VTEX e salva no DynamoDB
+    const vtexData = await syncVtex();
 
-    if (isAPIGatewayEvent(event)) {
-      // TODO: Add API Gateway handler when needed
-      throw new Error('API Gateway handler not implemented');
-    }
+    // Retorna todos os itens do DynamoDB após o sync
+    const items = await VtexCategoryModel.scan().exec();
 
-    throw new Error(`Unsupported event type: ${JSON.stringify(event)}`);
-
-  } catch (error) {
-    console.error('Error processing event:', error);
-    throw error;
+    return {
+      statusCode: 200,
+      body: JSON.stringify({
+        message: "Dados sincronizados com sucesso",
+        dynamoItems: items,
+      }),
+    };
+  } catch (err: any) {
+    console.error("Erro ao sincronizar e retornar dados:", err);
+    return {
+      statusCode: 500,
+      body: JSON.stringify({ error: err.message }),
+    };
   }
-    */
 };

@@ -1,15 +1,15 @@
-const dynamoose = require("dynamoose");
+import { DynamoDB } from "@aws-sdk/client-dynamodb";
+import dynamoose from "dynamoose";
+import dotenv from "dotenv";
 
-// Create new DynamoDB instance
-export const dynamoClient = new dynamoose.aws.ddb.DynamoDB({
-	"credentials": {
-		"accessKeyId": process.env.DINAMO_ACCESS_KEY_ID || "ACCESS",
-		"secretAccessKey": process.env.DINAMO_SECRET_ACCESS_KEY
-	},
-	"region": process.env.DINAMO_REGION,
+dotenv.config();
+
+const ddb = new DynamoDB({
+  region: process.env.AWS_REGION,
+  credentials: {
+    accessKeyId: process.env.DYNAMO_DB_ACCESS_KEY!,
+    secretAccessKey: process.env.DYNAMO_DB_SECRET!,
+  },
 });
 
-// Set DynamoDB instance to the Dynamoose DDB instance
-dynamoose.aws.ddb.set(dynamoClient);
-
-
+dynamoose.aws.ddb.set(ddb);
