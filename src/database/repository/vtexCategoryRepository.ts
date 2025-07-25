@@ -1,4 +1,4 @@
-import { VtexCategoryModel } from "../models/VtexCategory";
+import { VtexCategoryModel } from "../models/vtexCategory.model";
 
 export const upsertCategory = async (
   id_cat_sap: number,

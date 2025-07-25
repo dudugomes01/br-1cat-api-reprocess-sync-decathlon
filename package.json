@@ -1,45 +1,47 @@
 {
   "name": "br-1cat-lambda-template",
   "version": "1.0.0",
-  "description": "AWS Lambda with DynamoDB, SQS and TypeScript",
+  "description": "AWS Lambda with Prisma, SQS and TypeScript",
   "main": "index.js",
   "scripts": {
     "build": "tsc --project tsconfig.json",
     "package": "sam build --use-container",
     "deploy": "sam deploy --guided",
-    "test": "jest --passWithNoTests",
+    "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "lint": "eslint . --ext .ts",
-    "local:invoke:mySQSHandler": "sam local invoke MySQSFunction -e events/sqs-event.json --env-vars test/test.env.json",
-    "local:start-api": "sam local start-api --env-vars test/test.env.json"
+    "local:invoke:mySQSHandler": "sam local invoke MySQSFunction -e events/sqs-event.json --env-vars tests/test.env.json",
+    "local:start-api": "sam local start-api --env-vars tests/test.env.json"
   },
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.848.0",
     "@aws-sdk/client-sqs": "^3.x",
-    "@aws-sdk/lib-dynamodb": "^3.844.0",
     "aws-sdk": "^2.1692.0",
-    "axios": "^1.10.0",
+    "axios": "^1.11.0",
     "datadog-lambda-js": "^11.126.0",
-    "dd-trace": "^5.59.0",
+    "dd-trace": "^5.60.0",
+    "dotenv": "^16.4.5",
     "dynamoose": "^4.0.4",
-    "dotenv": "^16.6.1"
+    "module-alias": "^2.2.3",
+    "pg": "^8.x"
   },
   "devDependencies": {
-    "@aws-sdk/types": "^3.840.0",
     "@faker-js/faker": "^8.x",
-    "@types/aws-lambda": "^8.x",
+    "@types/aws-lambda": "^8.10.150",
     "@types/jest": "^29.x",
+    "@types/module-alias": "^2.0.4",
     "@types/node": "^20.x",
     "aws-sdk-client-mock": "^3.x",
     "aws-sdk-client-mock-jest": "^3.x",
-    "eslint": "^9.31.0",
-    "jest": "^29.7.0",
+    "eslint": "^8.x",
+    "jest": "^29.x",
     "jest-mock-extended": "^3.x",
     "msw": "^2.x",
     "prettier": "^3.x",
     "sam": "^0.0.7",
     "ts-jest": "^29.x",
     "ts-node": "^10.9.2",
-    "typescript": "^5.8.3"
+    "typescript": "^5.x"
   }
 }

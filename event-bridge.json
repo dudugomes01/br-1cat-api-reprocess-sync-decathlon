@@ -1,0 +1,13 @@
+{
+    "version": "0",
+    "id": "cd345f82-1958-8123-c002-12345EXAMPLE",
+    "detail-type": "Scheduled Event",
+    "source": "aws.events",
+    "account": "123456789012",
+    "time": "2025-07-25T02:30:00Z",
+    "region": "us-east-1",
+    "resources": [
+        "arn:aws:events:us-east-1:123456789012:rule/MyScheduledRule"
+    ],
+    "detail": {}
+}
