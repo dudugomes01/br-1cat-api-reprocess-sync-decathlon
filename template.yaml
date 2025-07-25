@@ -1,32 +1,46 @@
-AWSTemplateFormatVersion: '2010-09-09'
+AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
+Description: lambda para retornar urls de imagens de produto a partir do dynamodb
 
 Globals:
   Function:
-    Timeout: 30
-    Runtime: nodejs18.x
-    Architectures: [x86_64]
-    Environment:
-      Variables:
-        NODE_OPTIONS: "--enable-source-maps"
-        AWS_REGION: us-east-1
-        DYNAMO_DB_ACCESS_KEY: your-access-key
-        DYNAMO_DB_SECRET: your-secret-key
-        DYNAMO_TABLE_NAME: VTEX_CATEGORY
-        VTEX_URL: https://your-account.vtexcommercestable.com.br
-        VTEX_DATA_ENTITY: your-entity
-        VTEX_APP_KEY: your-key
-        VTEX_APP_TOKEN: your-token
+    Runtime: nodejs22.x
+    Architectures: [arm64]
+    Timeout: 60
+    MemorySize: 256
 
 Resources:
-  SyncVtexFunction:
+  GetProductImagesFunction:
     Type: AWS::Serverless::Function
     Properties:
-      FunctionName: sync-vtex-dynamodb
-      Handler: dist/index.handler
+      FunctionName: br-1cat-get-product-images-staging
       CodeUri: .
+      Handler: dist/index.handler
       Events:
-        ScheduledRun:
+        Api:
+          Type: Api
+          Properties:
+            Path: /images
+            Method: get
+        MySQSTrigger: # Novo gatilho SQS
+          Type: SQS
+          Properties:
+            Queue: arn:aws:sqs:us-east-1:123456789012:NomeDaSuaFila
+            BatchSize: 10
+        VtexSyncTrigger: # Novo gatilho agendado
           Type: Schedule
           Properties:
-            Schedule: rate(1 hour) # executa a cada 1h
+            Schedule: 'cron(0 3 * * ? *)' # Exemplo: todo dia às 3h da manhã UTC (meia-noite no seu fuso horário)
+            Name: 'VtexDailySyncRule'
+            Description: 'Triggers the VTEX data sync daily'
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: DB_CATALOG_SNAPSHOT
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: "es2021"
+        Sourcemap: true
+        EntryPoints:
+          - src/index.ts

@@ -1,5 +1,5 @@
-import "../lib/dynamooseClient";
-import { syncVtex } from "../services/vtexSyncService";
+import "../lib/dynamoose.client";
+import { syncVtex } from "../services/vtexSync.service";
 
 export const handler = async () => {
   try {

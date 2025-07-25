@@ -1,0 +1,40 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: lambda para retornar urls de imagens de produto a partir do dynamodb
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Architectures: [arm64]
+    Timeout: 10
+    MemorySize: 128
+
+Resources:
+  GetProductImagesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: br-1cat-get-product-images-staging
+      CodeUri: .
+      Handler: dist/index.handler
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /images
+            Method: get
+        MySQSTrigger: # Novo gatilho SQS
+          Type: SQS
+          Properties:
+            Queue: arn:aws:sqs:us-east-1:123456789012:NomeDaSuaFila
+            BatchSize: 10
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: DB_CATALOG_SNAPSHOT
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: "es2021"
+        Sourcemap: true
+        EntryPoints:
+          - src/index.ts
