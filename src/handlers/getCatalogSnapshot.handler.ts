@@ -1,7 +1,7 @@
 import { SQSEvent, SQSRecord, Context } from "aws-lambda";
 import { SQSMessagePayload, SuccessMessageSchema } from "../types";
 
-import { getSnapshotFromDynamo } from "../services/GetSnapshot.service";
+import { getSnapshotFromDynamo } from "../services/getSnapshot.service";
 
 async function processRecord(record: SQSRecord): Promise<void> {
   const messageId = record.messageId;

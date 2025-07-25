@@ -1,4 +1,4 @@
-import { getCatalogSnapshot } from "../database/repository/CatalogSnapshot.repository";
+import { getCatalogSnapshot } from "../database/repository/catalogSnapshot.repository";
 
 
 interface getSnapshotParams {

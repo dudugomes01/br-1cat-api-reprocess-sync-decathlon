@@ -1,4 +1,4 @@
-import { upsertCategory } from "../database/repository/VtexCategory.repository";
+import { upsertCategory } from "../database/repository/vtexCategory.repository";
 import { scrollVtexDataEntity } from "../lib/vtex.client"; // 1. Importe a nova função do client
 
 export const syncVtex = async () => {
