@@ -4,6 +4,7 @@ import { scrollVtexDataEntity } from "../lib/vtexClient"; // 1. Importe a nova f
 export const syncVtex = async () => {
   console.log("🚀 Iniciando sincronização: VTEX -> DynamoDB");
   console.log(`🚀 Inserindo na tabela: ${process.env.DYNAMO_VTEX_CATEGORY}`);
+
   let mdToken: string | null = null;
   let itemsProcessed = 0;
   let hasMoreData = true;
