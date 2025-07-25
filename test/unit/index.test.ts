@@ -2,16 +2,20 @@ import { handler } from "../../src/index";
 import axios from "axios";
 import * as vtexCategoryRepository from "../../src/database/repository/vtexCategory.repository";
 
+// Mock das dependências
 jest.mock("axios");
 jest.mock("../../src/database/models/catalogSnapshot.model", () => ({}));
 jest.mock("../../src/database/repository/catalogSnapshot.repository", () => ({}));
 jest.mock("../../src/services/getImages.service", () => ({}));
 jest.mock("../../src/handlers/getProductImages.handler", () => ({}));
-const mockedAxios = axios as jest.Mocked<typeof axios>;
 
+// Mock do repositório específico
 jest.mock("../../src/database/repository/vtexCategory.repository", () => ({
   upsertCategory: jest.fn()
 }));
+
+const mockedAxios = axios as jest.Mocked<typeof axios>;
+const upsertMock = vtexCategoryRepository.upsertCategory as jest.Mock;
 
 describe("Lambda handler - VTEX Sync", () => {
   beforeEach(() => {
@@ -40,10 +44,17 @@ describe("Lambda handler - VTEX Sync", () => {
       }
     });
 
-    const upsertMock = vtexCategoryRepository.upsertCategory as jest.Mock;
+    // Simula retorno do upsert
     upsertMock.mockResolvedValue({});
 
-    const response = await handler({}, {} as any) as {
+    // Evento simulado como EventBridge
+    const eventBridgeEvent = {
+      source: "custom.vtex.sync",
+      "detail-type": "Sync VTEX Categories",
+      detail: {}
+    };
+
+    const response = await handler(eventBridgeEvent, {} as any) as {
       statusCode: number;
       body: string;
     };

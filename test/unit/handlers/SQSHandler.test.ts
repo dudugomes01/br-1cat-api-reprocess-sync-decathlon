@@ -13,6 +13,7 @@ describe('SQS Handler', () => {
   beforeEach(() => {
     // Reset all mocks before each test
     jest.clearAllMocks();
+    jest.spyOn(console, 'log').mockImplementation(() => { }); // necessário
 
     // Create mock context
     mockContext = {
