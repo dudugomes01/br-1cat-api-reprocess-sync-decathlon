@@ -1,4 +1,4 @@
-import { getCatalogSnapshot } from "../database/repository/CatalogSnapshotRepository";
+import { getCatalogSnapshot } from "../database/repository/CatalogSnapshot.repository";
 
 
 export const getImagesFromDynamo = async (skuCode: string) => {

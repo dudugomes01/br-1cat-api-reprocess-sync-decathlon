@@ -1,11 +1,11 @@
 import * as dotenv from 'dotenv';
 dotenv.config();
 
-import './lib/dynamooseClient';
+import './lib/dynamoose.client';
 
-import { handler as getProductImagesHandler } from './handlers/getProductImages';
-import { handler as getCatalogSnapshot } from './handlers/getCatalogSnapshot';
-import { handler as syncVtexCategory } from './handlers/syncVtexCategory';
+import { handler as getProductImagesHandler } from './handlers/getProductImages.handler';
+import { handler as getCatalogSnapshot } from './handlers/getCatalogSnapshot.handler';
+import { handler as syncVtexCategory } from './handlers/syncVtexCategory.handler';
 import { APIGatewayProxyEvent, SQSEvent, EventBridgeEvent, Context } from "aws-lambda";
 
 // Type guard for API Gateway events

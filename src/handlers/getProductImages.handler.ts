@@ -1,4 +1,4 @@
-import { getImagesFromDynamo } from "../services/GetImagesService";
+import { getImagesFromDynamo } from "../services/GetImages.service";
 import { buildImageUrl } from "../utils/buildImageUrl";
 import { APIGatewayProxyEvent, APIGatewayProxyResult } from "aws-lambda";
 

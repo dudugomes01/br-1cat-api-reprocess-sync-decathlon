@@ -1,5 +1,5 @@
-import { upsertCategory } from "../database/repository/VtexCategoryRepository";
-import { scrollVtexDataEntity } from "../lib/vtexClient"; // 1. Importe a nova função do client
+import { upsertCategory } from "../database/repository/VtexCategory.repository";
+import { scrollVtexDataEntity } from "../lib/vtex.client"; // 1. Importe a nova função do client
 
 export const syncVtex = async () => {
   console.log("🚀 Iniciando sincronização: VTEX -> DynamoDB");
