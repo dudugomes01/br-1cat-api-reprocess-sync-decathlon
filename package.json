@@ -8,7 +8,7 @@
     "package": "sam build --use-container",
     "deploy": "sam deploy --guided",
     "test": "jest --detectOpenHandles",
-    "test:unit": "jest ./test --runInBand --projects",
+    "test:unit": "jest --projects ./test --runInBand",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "lint": "eslint . --ext .ts",
