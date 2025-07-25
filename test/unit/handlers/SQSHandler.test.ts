@@ -3,7 +3,7 @@
 import { SQSEvent, SQSRecord, Context } from 'aws-lambda';
 import { mockDeep, DeepMockProxy } from 'jest-mock-extended';
 import { faker } from '@faker-js/faker';
-import { handler } from '@src/handlers/mySQSHandler';
+import { handler } from '../../../src/handlers/mySQS.handler';
 
 
 describe('SQS Handler', () => {

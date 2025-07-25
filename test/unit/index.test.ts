@@ -3,9 +3,15 @@ import axios from "axios";
 import * as vtexCategoryRepository from "../../src/database/repository/vtexCategory.repository";
 
 jest.mock("axios");
+jest.mock("../../src/database/models/catalogSnapshot.model", () => ({}));
+jest.mock("../../src/database/repository/catalogSnapshot.repository", () => ({}));
+jest.mock("../../src/services/getImages.service", () => ({}));
+jest.mock("../../src/handlers/getProductImages.handler", () => ({}));
 const mockedAxios = axios as jest.Mocked<typeof axios>;
 
-jest.mock("../../src/database/repository/vtexCategory.repository");
+jest.mock("../../src/database/repository/vtexCategory.repository", () => ({
+  upsertCategory: jest.fn()
+}));
 
 describe("Lambda handler - VTEX Sync", () => {
   beforeEach(() => {
@@ -35,7 +41,7 @@ describe("Lambda handler - VTEX Sync", () => {
     });
 
     const upsertMock = vtexCategoryRepository.upsertCategory as jest.Mock;
-    upsertMock.mockResolvedValue(undefined);
+    upsertMock.mockResolvedValue({});
 
     const response = await handler({}, {} as any) as {
       statusCode: number;
