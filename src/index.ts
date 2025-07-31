@@ -41,7 +41,9 @@ export const handler = async (event: any, context: Context) => {
     
     if (isEventBridgeEvent(event)) {
       return await syncVtexCategory();
-    }    
+    }
+
+    console.warn("message: Invalid event format");
 
     return {
       statusCode: 400,
