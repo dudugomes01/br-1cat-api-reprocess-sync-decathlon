@@ -35,11 +35,16 @@ ENV DD_SITE=datadoghq.eu
 ENV DD_TRACE_ENABLED=true
 ENV DD_LOGS_INJECTION=true
 ENV DD_TRACE_ANALYTICS_ENABLED=true
+
+ENV DD_SERVERLESS_LOGS_ENABLED=true
+ENV DD_PROFILING_ENABLED=true
+ENV DD_IAST_ENABLED=true
+
 ENV DD_LAMBDA_HANDLER=src/index.handler
 
 #Modo Debug
-ENV DD_LOG_LEVEL=debug
-ENV DD_TRACE_DEBUG=true
+# ENV DD_LOG_LEVEL=debug
+# ENV DD_TRACE_DEBUG=true
 
 
 COPY --from=public.ecr.aws/datadog/lambda-extension:latest /opt/extensions/ /opt/extensions
